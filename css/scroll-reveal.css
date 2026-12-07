@@ -1,0 +1,110 @@
+/* Pages are drawn as soon as they arrive: the opening of each page enters with a CSS animation
+   that needs no script. The blocks scroll-reveal.js animates stay hidden until it takes over, so
+   those on the first screen rise in with the opening instead of standing still, on a reload too.
+   The homepage's content waits, behind its opening animation, until the script takes over. */
+html.vz-intro-active[data-reveal-status="loading"] .vz-home {
+    visibility: hidden;
+}
+/* The blocks of scroll-reveal.js, without its openings; keep in step with its list. If the
+   script never runs, they show after a few seconds anyway. */
+html[data-reveal-status="loading"]:not(.vz-intro-active) :is(
+    .work-section-title, .project-card, .work-upcoming, .work-contact,
+    .services-section-heading, .service-card, .levels-next-step > *,
+    .engagement-principle, .engagement-card, .engagement-pricing-note, .optional-modules > *,
+    .services-stack, .services-process > li, .also-grid > li, .services-visual-map,
+    .plans-demo-note, .milestone-table-wrap, .scope-clarity,
+    .phase-chart, .proposal-actions, .proposal-timeline > li,
+    .contact-form-heading, .contact-form, .privacy-sections > section, .services-proposal > *,
+    .services-questions > div:first-child, .services-questions details,
+    .about-story > *, .about-section-heading, .about-timeline-grid > article,
+    .about-focus-grid > article, .about-principles > *,
+    .case-image, .case-visual-note, .case-sections, .case-overview > div,
+    .case-section:not(.case-overview):not(#next) > .home-eyebrow,
+    .case-section:not(.case-overview):not(#next) > h2,
+    .case-feature-grid > article, .case-decisions > div, .case-stage, .case-section#next, .case-related,
+    .proposal-snapshot > *, .proposal-section > .proposal-heading, .proposal-card,
+    .proposal-deliverables > *, .proposal-responsibilities > *, .proposal-terms > *, .proposal-note,
+    .vz-facts > div, .vz-section-head, .vz-show, .vz-pillars > article,
+    .vz-about-inner > *, .vz-steps > li
+) {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: vzShowAnyway 0s 4s forwards;
+}
+@keyframes vzShowAnyway {
+    to { opacity: 1; transform: none; }
+}
+@keyframes vzEnter {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: none; }
+}
+html:not(.vz-intro-active) :is(
+    .work-page > .work-heading,
+    .services-hero > *, .levels-breadcrumb, .levels-hero > *, .about-hero > *,
+    .contact-breadcrumb, .contact-hero > *,
+    .case-breadcrumb, .case-hero > *, .proposal-hero > *,
+    .vz-hero-copy > *, .vz-hero-visual
+) {
+    animation: vzEnter .8s ease both;
+}
+html:not(.vz-intro-active) :is(.services-hero, .levels-hero, .about-hero, .contact-hero, .case-hero, .proposal-hero, .vz-hero-copy) > :nth-child(2) { animation-delay: .08s; }
+html:not(.vz-intro-active) :is(.services-hero, .levels-hero, .about-hero, .contact-hero, .case-hero, .proposal-hero, .vz-hero-copy) > :nth-child(3) { animation-delay: .16s; }
+html:not(.vz-intro-active) :is(.services-hero, .levels-hero, .about-hero, .contact-hero, .case-hero, .proposal-hero, .vz-hero-copy) > :nth-child(n+4) { animation-delay: .24s; }
+html:not(.vz-intro-active) .vz-hero-visual { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) {
+    html :is(
+        .work-page > .work-heading,
+        .services-hero > *, .levels-breadcrumb, .levels-hero > *, .about-hero > *,
+        .contact-breadcrumb, .contact-hero > *,
+        .case-breadcrumb, .case-hero > *, .proposal-hero > *,
+        .vz-hero-copy > *, .vz-hero-visual
+    ) {
+        animation: none;
+    }
+}
+
+html:has(.inner-page) {
+    scrollbar-width: thin;
+    scrollbar-color: #141516 #141516;
+}
+
+html:has(.inner-page.is-scrolling) {
+    scrollbar-color: #777876 #141516;
+}
+
+html:has(body.inner-page)::-webkit-scrollbar {
+    width: 5px;
+}
+
+html:has(body.inner-page)::-webkit-scrollbar-track {
+    background: #141516;
+}
+
+html:has(body.inner-page)::-webkit-scrollbar-thumb {
+    background: #141516;
+    border-radius: 999px;
+}
+
+html:has(body.inner-page.is-scrolling)::-webkit-scrollbar-thumb {
+    background: #777876;
+}
+
+.scroll-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.scroll-reveal.is-pending {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: none;
+    pointer-events: none;
+}
+@media print {
+    .scroll-reveal, .scroll-reveal.is-pending {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        pointer-events: auto;
+    }
+}

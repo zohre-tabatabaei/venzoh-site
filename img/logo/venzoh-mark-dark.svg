@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Venzoh">
+  <!-- Venzoh monogram on charcoal — for profile pictures and dark surfaces. -->
+  <rect width="120" height="120" fill="#141516"/>
+  <circle cx="60" cy="60" r="44" fill="none" stroke="#EABD7C" stroke-width="2.4"/>
+  <g fill="#ECEAE5" transform="translate(60 60) scale(.8) translate(-60 -60)">
+    <polygon points="35,35 48,35 62.2,84 59.6,90"/>
+    <polygon points="82.4,35 84.9,35 61.4,90 59.6,90"/>
+    <rect x="29.5" y="33" width="24" height="2.2"/>
+    <rect x="77" y="33" width="13.5" height="2.2"/>
+    <circle cx="79.5" cy="86" r="4.6" fill="#EABD7C"/>
+  </g>
+</svg>

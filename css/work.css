@@ -1,0 +1,71 @@
+.work-page { width: min(1200px, 88%); margin-inline: auto; }
+.header-links a[aria-current="page"] { color: #EABD7C; }
+.work-page { padding-top: 140px; }
+.work-page .home-eyebrow { font-size: 11px; }
+.work-heading { max-width: 750px; margin-bottom: 64px; }
+.work-heading h1 { margin: 18px 0 24px; font-size: clamp(40px, 5.5vw, 76px); font-weight: 500; letter-spacing: -.05em; line-height: 1.08; color: #eceae5; }
+.work-heading h1 span { color: #EABD7C; }
+.work-heading > p:last-child { max-width: 550px; color: #ababaa; font-size: 16px; line-height: 1.8; }
+.work-section-title { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; }
+.work-section-title h2 { font-size: 18px; font-weight: 500; }
+.work-section-title > span { color: #979794; font-size: 11px; letter-spacing: 1.4px; }
+.project-card { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #343536; border-radius: 6px; overflow: hidden; }
+/* the image column keeps its colour to the bottom when the details below the text open */
+.project-card { background: linear-gradient(to right, #242526 0 50%, transparent 50% 100%); }
+.project-card + .project-card { margin-top: 28px; }
+.project-card-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.project-identity { align-self: start; }
+.project-preview { align-self: stretch; margin: 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; background: #242526; border-right: 1px solid #343536; }
+.project-preview img { display: block; width: 100%; height: auto; }
+/* small screenshots under the main image fill the column next to a longer description: each starts
+   at 4:3 and grows to 3:4, showing more of its page, before any space is left above the caption */
+.project-shots { --shot-gaps: 24px; flex: 1 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 20px 20px 0; list-style: none; container-type: inline-size; }
+.project-shots li { position: relative; min-height: calc((100cqw - var(--shot-gaps)) / 3 * .75); max-height: calc((100cqw - var(--shot-gaps)) / 3 * 4 / 3); }
+.project-preview .project-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border: 1px solid #343536; border-radius: 3px; box-sizing: border-box; }
+.project-preview figcaption { margin-top: auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px; color: #a5a5a0; font-size: 11px; letter-spacing: 1px; line-height: 1.6; }
+.project-information > p.project-demo-note { color: #979794; font-size: 12px; margin-top: 12px; }
+.project-roadmap { padding: 16px; margin-bottom: 24px; border-left: 2px solid #EABD7C; background: #1b1c1d; }
+.project-roadmap > p + p { margin-top: 8px; font-size: 14px; line-height: 1.7; color: #ababaa; }
+.project-identity { padding: clamp(28px, 4vw, 52px); min-height: 380px; display: flex; flex-direction: column; justify-content: center; background: #242526; border-right: 1px solid #343536; }
+.project-type, .project-caption { font-size: 11px; letter-spacing: 1.8px; color: #a5a5a0; line-height: 1.6; }
+.project-type { margin-bottom: auto; }
+.project-wordmark { padding-top: 40px; font-size: clamp(38px, 5vw, 66px); font-weight: 700; letter-spacing: .08em; color: #eceae5; }
+.project-wordmark span { color: #EABD7C; }
+.project-wordmark.decofam-wordmark { font-size: clamp(28px, 4vw, 48px); letter-spacing: .04em; }
+.project-tagline { color: #EABD7C; font-size: 12px; line-height: 1.6; margin-top: 12px; padding-bottom: 40px; }
+.project-caption { margin-top: auto; letter-spacing: .6px; }
+.project-information { padding: clamp(24px, 3.5vw, 44px); min-width: 0; }
+.project-information h3 { font-size: 32px; font-weight: 500; color: #eceae5; margin: 16px 0; }
+.project-information > p:not(.home-eyebrow) { font-size: 14px; line-height: 1.8; color: #ababaa; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 24px 0; }
+.project-tags li { padding: 7px 10px; font-size: 12px; border: 1px solid #3a3b3c; border-radius: 3px; color: #bdbdb8; }
+.project-details { border-top: 1px solid #343536; border-bottom: 1px solid #343536; margin-bottom: 24px; }
+.project-details summary { cursor: pointer; padding: 16px 0; color: #d4d4d4; font-size: 13px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details summary span { color: #EABD7C; }
+.project-details[open] summary span { transform: rotate(45deg); }
+.project-details summary:focus-visible { outline: 2px solid #EABD7C; outline-offset: 4px; }
+.project-details dl { padding-bottom: 16px; }
+.project-details dl > div + div { margin-top: 16px; }
+.project-details dt { color: #EABD7C; font-size: 12px; margin-bottom: 6px; }
+.project-details dd { color: #ababaa; font-size: 14px; line-height: 1.7; }
+.work-upcoming { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 0; border-bottom: 1px solid #343536; }
+.work-upcoming > p { color: #979794; font-size: 13px; line-height: 1.6; }
+.work-contact { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 64px 0; }
+.work-contact h2 { color: #eceae5; font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -.03em; margin-top: 12px; }
+.work-contact button { flex-shrink: 0; }
+@media (max-width: 700px) {
+    .work-page { padding-top: 100px; }
+    .work-heading { margin-bottom: 40px; }
+    .work-heading > p:last-child { font-size: 14px; }
+    .work-section-title > span { font-size: 11px; letter-spacing: .7px; }
+    .project-card { grid-template-columns: minmax(0, 1fr); }
+    .project-card { background: transparent; }
+    .project-preview { border-right: 0; border-bottom: 1px solid #343536; }
+    .project-shots { --shot-gaps: 16px; gap: 8px; padding: 16px 16px 0; }
+    .project-identity { min-height: 270px; border-right: 0; border-bottom: 1px solid #343536; }
+    .project-wordmark { font-size: clamp(34px, 10vw, 56px); padding-top: 30px; }
+    .project-tagline { padding-bottom: 30px; }
+    .work-upcoming, .work-contact { flex-direction: column; align-items: flex-start; }
+    .work-contact { padding: 40px 0; }
+}

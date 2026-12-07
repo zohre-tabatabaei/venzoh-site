@@ -1,0 +1,138 @@
+3:"$Sreact.fragment"
+d:"/_next/static/chunks/3z5diqwu995xa.js"
+e:"ViewportBoundary"
+f:I[82048,["$d"],"$e"]
+10:"MetadataBoundary"
+11:I[82048,["$d"],"$10"]
+12:"$Sreact.suspense"
+13:I[67867,["$d"],"IconMark"]
+4:["$","style",null,{"children":".vz-intro { display: none; }"}]
+5:T122b,(function () {
+    var intro = document.querySelector('.vz-intro');
+    if (!intro || document.documentElement.classList.contains('vz-no-intro') || !intro.animate) return;
+    document.documentElement.classList.add('vz-intro-active');
+    var q = function (sel) { return intro.querySelector(sel); };
+    var left = q('.vi-l'), right = q('.vi-r'), ring = q('.vi-ring'), orbit = q('.vi-orbit'), orbitDot = q('.vi-orbit circle'), dot = q('.vi-dot');
+    var loadBox = q('.vz-intro-load'), bar = q('.vz-intro-bar i'), label = q('.vz-intro-label b');
+    var EASE = 'cubic-bezier(.2, .7, .2, 1)', IO = 'cubic-bezier(.45, 0, .35, 1)', BOUNCE = 'cubic-bezier(.3, 1.6, .5, 1)';
+    var MAX_WAIT = 4000, started = performance.now(), finished = false;
+    var wait = function (ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); };
+    function anim(el, frames, duration, easing, delay) {
+        return el.animate(frames, { duration: duration, easing: easing, delay: delay || 0, fill: 'forwards' }).finished.catch(function () {});
+    }
+    var ready = document.readyState === 'complete';
+    window.addEventListener('load', function () { ready = true; });
+    function progress() {
+        if (ready) return 100;
+        var imgs = Array.prototype.slice.call(document.images);
+        var done = imgs.filter(function (img) { return img.complete; }).length;
+        var fonts = document.fonts && document.fonts.status === 'loaded' ? 1 : 0;
+        return Math.min(99, Math.round((done + fonts) / (imgs.length + 1) * 100));
+    }
+    function timedOut() { return performance.now() - started > MAX_WAIT; }
+    function finish(fast) {
+        if (finished) return;
+        finished = true;
+        intro.classList.add('is-done');
+        document.documentElement.classList.remove('vz-intro-active');
+        document.dispatchEvent(new Event('vz:intro-done'));
+        intro.removeEventListener('pointerdown', skip);
+        document.removeEventListener('keydown', skip);
+        if (fast) intro.getAnimations({ subtree: true }).forEach(function (a) { a.pause(); });
+    }
+    function skip() { finish(true); }
+    intro.addEventListener('pointerdown', skip);
+    document.addEventListener('keydown', skip);
+    (async function () {
+        anim(left, [{ opacity: 0, transform: 'translateX(-26px)' }, { opacity: 1, transform: 'none' }], 600, EASE, 100);
+        anim(right, [{ opacity: 0, transform: 'translateX(26px)' }, { opacity: 1, transform: 'none' }], 600, EASE, 100);
+        anim(ring, [{ strokeDashoffset: 101 }, { strokeDashoffset: 0 }], 1100, IO, 750);
+        anim(orbit, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], 1100, IO, 750);
+        anim(orbitDot, [{ opacity: 0 }, { opacity: 1, offset: .04 }, { opacity: 1, offset: .9 }, { opacity: 0 }], 1200, 'linear', 750);
+        await anim(dot, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1)' }], 450, BOUNCE, 1850);
+        await wait(400);
+        if (finished) return;
+        if (!ready && !timedOut()) {
+            anim(loadBox, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 400, EASE);
+            anim(orbitDot, [{ opacity: 0 }, { opacity: 1 }], 300, 'ease');
+            var timer = setInterval(function () { var p = progress(); bar.style.width = p + '%'; label.textContent = p + '%'; }, 150);
+            while (!ready && !timedOut() && !finished) {
+                await anim(orbit, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], 1600, 'linear');
+            }
+            clearInterval(timer);
+            if (finished) return;
+            bar.style.width = '100%'; label.textContent = '100%';
+            await wait(250);
+            anim(orbitDot, [{ opacity: 1 }, { opacity: 0 }], 250, 'ease');
+            await anim(loadBox, [{ opacity: 1 }, { opacity: 0 }], 300, 'ease');
+            if (finished) return;
+        }
+        anim(dot, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(0)' }], 250, 'ease-in');
+        await wait(150);
+        anim(ring, [{ strokeDashoffset: 0 }, { strokeDashoffset: 101 }], 600, IO);
+        anim(orbit, [{ transform: 'rotate(360deg)' }, { transform: 'rotate(0deg)' }], 600, IO);
+        await anim(orbitDot, [{ opacity: 0 }, { opacity: 1, offset: .06 }, { opacity: 1, offset: .94 }, { opacity: 0 }], 600, 'linear');
+        anim(left, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-26px)' }], 400, 'ease-in');
+        await anim(right, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(26px)' }], 400, 'ease-in');
+        finish(false);
+    })();
+})();c:X
+2:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$3","c",{"children":[[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function () {\n    try {\n        var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};\n        var fromSite = document.referrer && document.referrer.indexOf(window.location.origin + \"/\") === 0;\n        if (window.location.hash === '#main-content') history.replaceState(null, '', window.location.pathname + window.location.search);\n        var play = nav.type === 'reload' || (nav.type !== 'back_forward' && !fromSite && window.location.hash !== '#main-content');\n        if (!play) document.documentElement.classList.add('vz-no-intro');\n    } catch (error) {}\n})();"}}],["$","noscript",null,{"children":"$4"}],["$","div",null,{"className":"vz-intro","aria-hidden":"true","suppressHydrationWarning":true,"children":[["$","svg",null,{"className":"vz-intro-logo","viewBox":"0 0 120 120","aria-hidden":"true","focusable":"false","children":[["$","circle",null,{"className":"vi-ring","cx":"60","cy":"60","r":"54","pathLength":100,"fill":"none","stroke":"var(--logo-accent)","strokeWidth":"2","transform":"rotate(-90 60 60)"}],["$","g",null,{"className":"vi-orbit","children":["$","circle",null,{"cx":"60","cy":"6","r":"4.6","fill":"var(--logo-accent)"}]}],["$","g",null,{"className":"vi-l","fill":"currentColor","children":[["$","polygon",null,{"points":"35,35 48,35 62.2,84 59.6,90"}],["$","rect",null,{"x":"29.5","y":"33","width":"24","height":"2.2"}]]}],["$","g",null,{"className":"vi-r","fill":"currentColor","children":[["$","polygon",null,{"points":"82.4,35 84.9,35 61.4,90 59.6,90"}],["$","rect",null,{"x":"77","y":"33","width":"13.5","height":"2.2"}]]}],["$","circle",null,{"className":"vi-dot","cx":"79.5","cy":"86","r":"4.6","fill":"var(--logo-accent)"}]]}],["$","div",null,{"className":"vz-intro-load","children":[["$","span",null,{"className":"vz-intro-bar","children":["$","i",null,{"suppressHydrationWarning":true}]}],["$","span",null,{"className":"vz-intro-label","children":["LOADING ",["$","b",null,{"suppressHydrationWarning":true,"children":"0%"}]]}]]}]]}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$5"}}]],"$L6","$L7","$L8"],["$L9"],"$La"]}],"p":"$@b","v":null,"s":"$c"}}]]
+1:[["children",{"s":"(home)","h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Venzoh — Custom E-commerce Platforms"}],["$","meta","1",{"name":"description","content":"Venzoh designs and builds fully custom e-commerce platforms: storefront, payments, inventory and store operations in one system your business owns, with optional in-store POS and installments."}],["$","link","2",{"rel":"canonical","href":"https://venzoh.com/"}],["$","meta","3",{"property":"og:title","content":"Venzoh — Custom E-commerce Platforms"}],["$","meta","4",{"property":"og:description","content":"Venzoh designs and builds fully custom e-commerce platforms: storefront, payments, inventory and store operations in one system your business owns, with optional in-store POS and installments."}],["$","meta","5",{"property":"og:url","content":"https://venzoh.com/"}],["$","meta","6",{"property":"og:site_name","content":"Venzoh"}],["$","meta","7",{"property":"og:image","content":"https://venzoh.com/img/og/venzoh-og.png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Venzoh — custom commerce platforms"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","13",{"name":"twitter:title","content":"Venzoh — Custom E-commerce Platforms"}],["$","meta","14",{"name":"twitter:description","content":"Venzoh designs and builds fully custom e-commerce platforms: storefront, payments, inventory and store operations in one system your business owns, with optional in-store POS and installments."}],["$","meta","15",{"name":"twitter:image","content":"https://venzoh.com/img/og/venzoh-og.png"}],["$","link","16",{"rel":"icon","href":"/favicon.ico","sizes":"any"}],["$","link","17",{"rel":"icon","href":"/img/venzoh-mark.svg","type":"image/svg+xml"}],["$","link","18",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L13","19",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$c"}},"a":"$@15","u":"$@16","b":"UjbbZ1qDnY-qe5S8pt4eV"}
+1e:"/_next/static/chunks/3sebv_tg6tqao.js"
+1f:"/_next/static/chunks/2dnm673922cqe.js"
+20:I[13447,["$1e","$1f"],"CurrentYear"]
+21:I[82048,["$d"],"OutletBoundary"]
+17:[["$","source",null,{"type":"image/webp","srcSet":"/img/decofam-hero-900.webp 900w, /img/decofam-hero-1600.webp 1600w","sizes":"(max-width: 960px) 92vw, 46vw"}],["$","img",null,{"src":"/img/decofam-hero-1600.jpg","alt":"Decofam furniture storefront: “Furniture for a slower kind of living” hero with a mid-century living room","width":1600,"height":1009,"loading":"lazy","decoding":"async"}]]
+18:[["$","source",null,{"type":"image/webp","srcSet":"/img/nivox-hero-900.webp 900w, /img/nivox-hero-1600.webp 1600w","sizes":"(max-width: 960px) 92vw, 46vw"}],["$","img",null,{"src":"/img/nivox-hero-1600.jpg","alt":"Nivox eyewear storefront: “Elegance in Every Detail.” hero with two models in dark sunglasses","width":1600,"height":800,"loading":"lazy","decoding":"async"}]]
+6:["$","main",null,{"className":"vz-home","id":"main-content","children":[["$","section",null,{"className":"vz-hero","aria-labelledby":"hero-title","children":[["$","div",null,{"className":"vz-hero-copy","children":[["$","p",null,{"className":"home-eyebrow","children":["CUSTOM COMMERCE PLATFORMS",["$","span",null,{"className":"vz-eyebrow-tech","children":" / NEXT.JS + NESTJS"}]]}],["$","h1",null,{"id":"hero-title","children":["Custom commerce platforms.",["$","br",null,{}],["$","span",null,{"children":"Built to run your whole store."}]]}],["$","p",null,{"className":"vz-lead","children":["I design and build fully custom e-commerce platforms: storefront, payments, inventory and store operations in one system your business owns, with optional in-store POS"," and installments","."]}],["$","div",null,{"className":"vz-actions","children":[["$","a",null,{"className":"home-primary","href":"/work","children":["View my work ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]," ",["$","a",null,{"className":"home-secondary","href":"/services","children":"Explore services"}]]}]]}],["$","div",null,{"className":"vz-hero-visual","aria-hidden":"true","children":[["$","div",null,{"className":"vz-rings","children":[["$","span",null,{}],["$","span",null,{}],["$","span",null,{}],["$","span",null,{}],["$","span",null,{}],["$","i",null,{"className":"vz-orbit-dot"}]]}],["$","div",null,{"className":"vz-core","children":["$","svg",null,{"className":"vz-mark","viewBox":"0 0 120 120","aria-hidden":"true","focusable":"false","children":[["$","circle",null,{"cx":"60","cy":"60","r":"54","fill":"none","stroke":"#EABD7C","strokeWidth":"1.2"}],["$","circle",null,{"cx":"60","cy":"60","r":"49","fill":"none","stroke":"#EABD7C","strokeWidth":".5","opacity":".45"}],["$","g",null,{"fill":"#eceae5","children":[["$","polygon",null,{"points":"35,35 48,35 62.2,84 59.6,90"}],["$","polygon",null,{"points":"82.4,35 84.9,35 61.4,90 59.6,90"}],["$","rect",null,{"x":"29.5","y":"33","width":"24","height":"2.2"}],["$","rect",null,{"x":"77","y":"33","width":"13.5","height":"2.2"}]]}],["$","circle",null,{"cx":"79.5","cy":"86","r":"4.6","fill":"#EABD7C"}]]}]}]]}]]}],["$","section",null,{"className":"vz-facts","aria-label":"The core platform at a glance","children":[["$","div",null,{"children":[["$","strong",null,{"children":"14 phases"}],["$","span",null,{"children":"Each shown on your staging site"}]]}],["$","div",null,{"children":[["$","strong",null,{"children":"16–19 weeks"}],["$","span",null,{"children":"From kickoff to launch"}]]}],["$","div",null,{"children":[["$","strong",null,{"children":"90 days"}],["$","span",null,{"children":"Warranty after go-live"}]]}],["$","div",null,{"children":[["$","strong",null,{"children":"100% yours"}],["$","span",null,{"children":"Code, designs and accounts"}]]}]]}],["$","section",null,{"className":"vz-section","aria-labelledby":"work-title","children":[["$","div",null,{"className":"vz-section-head","children":[["$","div",null,{"children":[["$","p",null,{"className":"home-eyebrow","children":"01 / SELECTED WORK"}],["$","h2",null,{"id":"work-title","children":"Two stores, two identities."}]]}],["$","a",null,{"className":"vz-text-link","href":"/work","children":["All work ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}],["$","div",null,{"className":"vz-showcase","children":[["$","article","decofam",{"className":"vz-show","children":[["$","a",null,{"className":"vz-show-frame","href":"/work/decofam","aria-label":"Decofam case study","children":["$","picture",null,{"children":"$17"}]}],["$","div",null,{"className":"vz-show-copy","children":[["$","p",null,{"className":"home-eyebrow","children":"01 — FURNITURE E-COMMERCE"}],["$","h3",null,{"children":"Decofam"}],["$","a",null,{"className":"vz-text-link","href":"/work/decofam","children":["Read the case study ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}]]}],["$","article","nivox",{"className":"vz-show","children":[["$","a",null,{"className":"vz-show-frame","href":"/work/nivox","aria-label":"Nivox case study","children":["$","picture",null,{"children":"$18"}]}],["$","div",null,{"className":"vz-show-copy","children":[["$","p",null,{"className":"home-eyebrow","children":"02 — EYEWEAR E-COMMERCE"}],["$","h3",null,{"children":"Nivox"}],["$","a",null,{"className":"vz-text-link","href":"/work/nivox","children":["Read the case study ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}]]}]]}]]}],"$L19","$L1a","$L1b","$L1c"]}]
+1d:T7a4,(function () {
+    const band = document.querySelector('.vz-about-band');
+    if (!band) return;
+    function setScrollbarWidth() { document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px'); }
+    setScrollbarWidth();
+    window.addEventListener('resize', setScrollbarWidth);
+    const rings = band.querySelectorAll('.vz-about-rings > :not(.vz-about-logo)');
+    const logo = band.querySelector('.vz-about-logo');
+    let shown = 0;
+    function setLogo(step) { if (logo) logo.style.setProperty('--lp', (step / (rings.length + 1)).toFixed(3)); }
+    if (!('requestAnimationFrame' in window) || !('getBoundingClientRect' in band)) { rings.forEach(r => r.classList.add('is-on')); return; }
+    band.classList.add('rings-ready');
+    setLogo(0);
+    let queued = 0, nextAt = 0, ticking = false;
+    function update() {
+        ticking = false;
+        const rect = band.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.5 + rect.height * 0.5)));
+        const target = Math.ceil(progress * rings.length);
+        if (target > 0 && queued === 0) { setLogo(1); nextAt = performance.now() + 260; }
+        while (queued < target) {
+            const ring = rings[queued++];
+            const now = performance.now();
+            const at = Math.max(now, nextAt);
+            nextAt = at + 130;
+            setTimeout(() => { ring.classList.add('is-on'); setLogo(++shown + 1); }, at - now);
+        }
+        if (queued >= rings.length) { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+})();7:["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$1d"}}]
+8:["$","footer",null,{"className":"site-footer","children":[["$","div",null,{"className":"site-footer-top","children":[["$","div",null,{"className":"site-footer-brand","children":[["$","a",null,{"className":"brand-link","href":"/","aria-label":"Venzoh home","children":[["$","svg",null,{"className":"logo-mark","viewBox":"0 0 120 120","aria-hidden":"true","focusable":"false","children":[["$","circle",null,{"cx":"60","cy":"60","r":"54","fill":"none","stroke":"var(--logo-accent, #A8792F)","strokeWidth":"3"}],["$","g",null,{"fill":"currentColor","children":[["$","polygon",null,{"points":"35,35 48,35 62.2,84 59.6,90"}],["$","polygon",null,{"points":"82.4,35 84.9,35 61.4,90 59.6,90"}],["$","rect",null,{"x":"29.5","y":"33","width":"24","height":"2.2"}],["$","rect",null,{"x":"77","y":"33","width":"13.5","height":"2.2"}]]}],["$","circle",null,{"cx":"79.5","cy":"86","r":"4.6","fill":"var(--logo-accent, #A8792F)"}]]}],["$","span",null,{"className":"logo-word","children":"VENZOH"}]]}],["$","p",null,{"children":"Thoughtful code. Better commerce."}],["$","p",null,{"className":"site-footer-note","children":"Custom e-commerce platforms, from the storefront to the back office."}]]}],["$","nav",null,{"aria-label":"Selected work","children":[["$","span",null,{"children":"Selected work"}],["$","a",null,{"href":"/work/decofam","children":"Decofam — case study"}],["$","a",null,{"href":"/work/nivox","children":"Nivox — case study"}]]}],["$","nav",null,{"aria-label":"Live stores","children":[["$","span",null,{"children":"See it live"}],["$","a",null,{"href":"https://decofam.venzoh.com","target":"_blank","rel":"noopener noreferrer","children":["Decofam store ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}],["$","a",null,{"href":"https://venzoh.com/nivox/","target":"_blank","rel":"noopener noreferrer","children":["Nivox store ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}],["$","nav",null,{"aria-label":"Profiles","children":[["$","span",null,{"children":"Elsewhere"}],["$","a",null,{"href":"https://github.com/zohre-tabatabaei","target":"_blank","rel":"noopener noreferrer","children":["GitHub ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}]]}],["$","div",null,{"className":"site-footer-bottom","children":[["$","span",null,{"children":["© ",["$","$L20",null,{"serverYear":2026}]," Venzoh"]}],["$","a",null,{"href":"/privacy","className":"site-footer-privacy","children":"Privacy"}],["$","a",null,{"href":"#","className":"site-footer-top-link","children":["Back to top",["$","svg",null,{"viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M8 13V3M3.5 7.5 8 3l4.5 4.5"}]}]]}]]}]]}]
+9:["$","script","script-0",{"src":"/_next/static/chunks/2dnm673922cqe.js","async":true}]
+a:["$","$L21",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@22"}]}]
+16:true
+19:["$","section",null,{"className":"vz-section","aria-labelledby":"platform-title","children":[["$","div",null,{"className":"vz-section-head","children":[["$","div",null,{"children":[["$","p",null,{"className":"home-eyebrow","children":"02 / THE PLATFORM"}],["$","h2",null,{"id":"platform-title","children":"One complete platform."}]]}],["$","p",null,{"children":"One custom system instead of a template, a store builder and a stack of plugins."}]]}],["$","div",null,{"className":"vz-pillars","children":[["$","article","Storefront",{"children":[["$","span",null,{"children":"01"}],["$","h3",null,{"children":"Storefront"}],["$","p",null,{"children":"A custom design in Figma, a responsive storefront, product catalog, variants, search and filters."}]]}],["$","article","Checkout and payments",{"children":[["$","span",null,{"children":"02"}],["$","h3",null,{"children":"Checkout and payments"}],["$","p",null,{"children":"Cart, coupons, shipping, tax and secure online payments, with optional installment plans."}]]}],["$","article","Store operations",{"children":[["$","span",null,{"children":"03"}],["$","h3",null,{"children":"Store operations"}],["$","p",null,{"children":"Admin panel, real-time inventory, orders and returns, with optional wallet and in-store POS."}]]}],["$","article","Launch and growth",{"children":[["$","span",null,{"children":"04"}],["$","h3",null,{"children":"Launch and growth"}],["$","p",null,{"children":"Emails, reports, technical SEO, analytics, production launch and a full handover."}]]}]]}]]}]
+1a:["$","section",null,{"className":"vz-about-band","aria-labelledby":"about-band-title","suppressHydrationWarning":true,"children":[["$","div",null,{"className":"vz-about-clip","aria-hidden":"true","children":["$","div",null,{"className":"vz-about-rings","children":[[["$","span","0",{"suppressHydrationWarning":true}],["$","span","1",{"suppressHydrationWarning":true}],["$","span","2",{"suppressHydrationWarning":true}],["$","span","3",{"suppressHydrationWarning":true}],["$","span","4",{"suppressHydrationWarning":true}],["$","span","5",{"suppressHydrationWarning":true}],["$","span","6",{"suppressHydrationWarning":true}],["$","span","7",{"suppressHydrationWarning":true}],["$","span","8",{"suppressHydrationWarning":true}]],["$","i",null,{}],["$","b",null,{"className":"vz-about-logo","suppressHydrationWarning":true,"children":["$","svg",null,{"viewBox":"0 0 120 120","focusable":"false","children":[["$","g",null,{"fill":"#ECEAE5","children":[["$","polygon",null,{"points":"35,35 48,35 62.2,84 59.6,90"}],["$","polygon",null,{"points":"82.4,35 84.9,35 61.4,90 59.6,90"}],["$","rect",null,{"x":"29.5","y":"33","width":"24","height":"2.2"}],["$","rect",null,{"x":"77","y":"33","width":"13.5","height":"2.2"}]]}],["$","circle",null,{"cx":"79.5","cy":"86","r":"4.6","fill":"#EABD7C"}]]}]}]]}]}],["$","div",null,{"className":"vz-about-inner","children":[["$","p",null,{"className":"home-eyebrow","children":"03 / ABOUT VENZOH"}],["$","h2",null,{"id":"about-band-title","children":["The system",["$","br",null,{}],["$","span",null,{"children":"behind the store."}]]}],["$","p",null,{"children":"A store is only as strong as the system behind it. Venzoh grew out of three years of building for e-commerce: storefronts, admin panels and the business logic between them. Every platform starts with how your store really runs, then gets built to keep up as it grows."}],["$","a",null,{"className":"vz-about-link","href":"/about","children":["Read the Venzoh story ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}]]}]
+1b:["$","section",null,{"className":"vz-section","aria-labelledby":"process-title","children":[["$","div",null,{"className":"vz-section-head","children":[["$","div",null,{"children":[["$","p",null,{"className":"home-eyebrow","children":"04 / HOW IT WORKS"}],["$","h2",null,{"id":"process-title","children":"From scope to launch."}]]}],["$","a",null,{"className":"vz-text-link","href":"/process","children":["The full process ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}],["$","ol",null,{"className":"vz-steps","children":[["$","li","Discover",{"children":[["$","span",null,{"children":"01"}],["$","h3",null,{"children":"Discover"}],["$","p",null,{"children":"A short questionnaire and a written workshop confirm your business rules before the build."}]]}],["$","li","Design",{"children":[["$","span",null,{"children":"02"}],["$","h3",null,{"children":"Design"}],["$","p",null,{"children":"A custom design direction in Figma for your key screens, approved before development."}]]}],["$","li","Build in phases",{"children":[["$","span",null,{"children":"03"}],["$","h3",null,{"children":"Build in phases"}],["$","p",null,{"children":"Every phase is shown on your private staging site. You review it within 4 business days."}]]}],["$","li","Launch",{"children":[["$","span",null,{"children":"04"}],["$","h3",null,{"children":"Launch"}],["$","p",null,{"children":"Production launch, documentation, handover and a 90-day warranty."}]]}]]}]]}]
+1c:["$","section",null,{"className":"work-contact site-cta","aria-labelledby":"site-cta-title","children":[["$","div",null,{"children":[["$","p",null,{"className":"home-eyebrow","children":"HAVE A PROJECT IN MIND?"}],["$","h2",null,{"id":"site-cta-title","children":"Start with the business, not the package."}]]}],["$","a",null,{"className":"home-primary","href":"/contact","children":["Start a conversation ",["$","svg",null,{"className":"arrow-up-right","viewBox":"0 0 16 16","aria-hidden":"true","focusable":"false","children":["$","path",null,{"d":"M3 13 13 3M3 3h10v10"}]}]]}]]}]
+22:null
+c:300
+c:C
+15:0
+14:"$undefined"
+b:"$undefined"

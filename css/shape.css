@@ -1,0 +1,30 @@
+/* Venzoh shape rule: every card, panel, button, tag and field has sharp (square) corners.
+   Circles (rings, dots, the logo) are not listed here and stay round. */
+.about-intro,
+.about-timeline-grid article,
+.case-facts,
+.case-image,
+.case-feature-grid article,
+.form-grid input, .form-grid select, .form-grid textarea,
+.vz-pillars article,
+.vz-work,
+.vz-cta,
+.work-contact,
+.services-intro-note,
+.service-card,
+.optional-modules li,
+.home-primary, .home-secondary,
+.brand-dialog,
+.project-card,
+.project-tags li,
+.engagement-card,
+.scope-clarity article,
+.milestone-table-wrap,
+.proposal-card,
+.contact-intro,
+.contact-success, .contact-errors {
+    border-radius: 0 !important;
+}
+
+/* Responsive <picture> wrappers behave like the images they replace. */
+.project-preview picture, .case-image picture { display: block; }

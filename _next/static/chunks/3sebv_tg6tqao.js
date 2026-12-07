@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,17998,t=>{"use strict";var e=t.i(28846);t.s(["HydrationSignal",0,function(){return(0,e.useEffect)(()=>{window.__vzHydrated=!0,document.dispatchEvent(new Event("vz:hydrated"))},[]),null}])}]);

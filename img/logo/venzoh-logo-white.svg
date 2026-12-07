@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-label="Venzoh">
+  <!-- Venzoh logo lockup for dark backgrounds. Letters use Georgia; for print, convert text to outlines in a vector editor. -->
+  <circle cx="60" cy="60" r="54" fill="none" stroke="#EABD7C" stroke-width="3"/>
+  <g fill="#ECEAE5">
+    <polygon points="35,35 48,35 62.2,84 59.6,90"/>
+    <polygon points="82.4,35 84.9,35 61.4,90 59.6,90"/>
+    <rect x="29.5" y="33" width="24" height="2.2"/>
+    <rect x="77" y="33" width="13.5" height="2.2"/>
+  </g>
+  <circle cx="79.5" cy="86" r="4.6" fill="#EABD7C"/>
+  <text x="150" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="18" fill="#ECEAE5">VENZOH</text>
+</svg>

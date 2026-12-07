@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,13447,e=>{"use strict";var t=e.i(28846);let r=()=>()=>{};e.s(["CurrentYear",0,function({serverYear:e}){return(0,t.useSyncExternalStore)(r,()=>new Date().getFullYear(),()=>e)}])}]);
