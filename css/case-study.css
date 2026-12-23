@@ -55,3 +55,7 @@
     .case-decisions > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .case-actions a { flex: 1 1 160px; }
 }
+
+/* Decofam exclusive: price breakdown inside the price panel */
+body .case-stage p + p.home-eyebrow, body .case-stage .case-decisions + p.home-eyebrow { margin-top: 32px; }
+body .case-stage .case-decisions { margin-top: 6px; }
