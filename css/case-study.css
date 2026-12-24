@@ -59,4 +59,9 @@
 /* Decofam exclusive: price breakdown inside the price panel */
 body .case-stage p + p.home-eyebrow, body .case-stage .case-decisions + p.home-eyebrow { margin-top: 32px; }
 body .case-stage .case-decisions { margin-top: 6px; }
-body .case-stage .exclusive-amount { display: block; margin-top: 10px; color: #1C1C1A; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+body .case-stage .exclusive-payments > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 7em; }
+body .case-stage .exclusive-payments .exclusive-amount { color: #1C1C1A; font-size: 18px; font-weight: 500; text-align: right; white-space: nowrap; }
+@media (max-width: 860px) {
+    body .case-stage .exclusive-payments > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    body .case-stage .exclusive-payments .exclusive-amount { text-align: left; }
+}
